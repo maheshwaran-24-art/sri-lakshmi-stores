@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sri Lakshmi Stores – Fresh Groceries</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #e8a617;
+      --deep: #1a2e1a;
+      --leaf: #2d6a2d;
+      --mint: #e8f5e9;
+      --cream: #fdf8f0;
+      --red: #c0392b;
+      --text: #1c1c1c;
+      --muted: #6b7280;
+      --white: #ffffff;
+      --card-bg: #ffffff;
+      --shadow: 0 4px 24px rgba(0,0,0,0.09);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--deep);
+      position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 2px 16px rgba(0,0,0,.3);
+    }
+    .header-top {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; height: 70px; max-width: 1280px; margin: 0 auto;
+      gap: 1rem;
+    }
+    .logo {
+      display: flex; align-items: center; gap: .7rem; text-decoration: none;
+    }
+    .logo-icon { font-size: 2rem; }
+    .logo-text { line-height: 1; }
+    .logo-text .name {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold); font-size: 1.3rem; font-weight: 900;
+      display: block; letter-spacing: .02em;
+    }
+    .logo-text .tagline {
+      color: #a5c8a5; font-size: .72rem; font-weight: 300; letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .search-bar {
+      flex: 1; max-width: 500px;
+      display: flex; background: #fff; border-radius: 10px; overflow: hidden;
+      border: 2px solid transparent; transition: border .2s;
+    }
+    .search-bar:focus-within { border-color: var(--gold); }
+    .search-bar input {
+      flex: 1; border: none; outline: none; padding: .6rem 1rem;
+      font-family: 'DM Sans', sans-serif; font-size: .95rem; color: var(--text);
+    }
+    .search-bar button {
+      background: var(--gold); border: none; padding: 0 1.1rem;
+      cursor: pointer; font-size: 1.1rem; transition: background .2s;
+    }
+    .search-bar button:hover { background: #c8900e; }
+
+    .cart-btn {
+      position: relative; background: var(--gold); border: none;
+      border-radius: 10px; padding: .55rem 1.2rem;
+      display: flex; align-items: center; gap: .5rem;
+      font-family: 'DM Sans', sans-serif; font-size: .95rem; font-weight: 600;
+      color: var(--deep); cursor: pointer; transition: background .2s, transform .15s;
+      white-space: nowrap;
+    }
+    .cart-btn:hover { background: #c8900e; transform: translateY(-1px); }
+    .cart-count {
+      background: var(--red); color: #fff; border-radius: 50%;
+      width: 20px; height: 20px; font-size: .72rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ── BANNER ── */
+    .banner {
+      background: linear-gradient(135deg, var(--leaf) 0%, var(--deep) 100%);
+      padding: 3.5rem 2rem;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .banner::before {
+      content: ''; position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .banner h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: var(--white); font-weight: 900; line-height: 1.15;
+      position: relative;
+    }
+    .banner h1 span { color: var(--gold); }
+    .banner p {
+      color: #b8d4b8; font-size: 1.05rem; margin-top: .8rem;
+      position: relative; max-width: 500px;
+    }
+
+    /* ── CATEGORY PILLS ── */
+    .categories {
+      display: flex; gap: .6rem; flex-wrap: wrap; justify-content: center;
+      padding: 1.5rem 2rem 0; max-width: 1280px; margin: 0 auto;
+    }
+    .cat-pill {
+      padding: .45rem 1.1rem; border-radius: 50px;
+      border: 2px solid #d4e8d4; background: var(--white);
+      font-size: .85rem; font-weight: 500; cursor: pointer;
+      transition: all .2s; color: var(--leaf);
+    }
+    .cat-pill:hover, .cat-pill.active {
+      background: var(--leaf); color: var(--white); border-color: var(--leaf);
+    }
+
+    /* ── PRODUCTS GRID ── */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 700; color: var(--deep);
+      padding: 2rem 2rem .2rem; max-width: 1280px; margin: 0 auto;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 1.2rem; padding: 1rem 2rem 3rem;
+      max-width: 1280px; margin: 0 auto;
+    }
+    .product-card {
+      background: var(--card-bg); border-radius: 16px;
+      box-shadow: var(--shadow); overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: transform .22s, box-shadow .22s;
+      animation: fadeUp .4s ease both;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 32px rgba(0,0,0,.13);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .product-img {
+      width: 100%; height: 150px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem; background: var(--mint);
+      position: relative;
+    }
+    .badge {
+      position: absolute; top: .6rem; left: .6rem;
+      background: var(--red); color: #fff;
+      font-size: .68rem; font-weight: 700; padding: .2rem .5rem;
+      border-radius: 6px; text-transform: uppercase; letter-spacing: .05em;
+    }
+    .badge.fresh { background: var(--leaf); }
+    .product-info { padding: 1rem; flex: 1; display: flex; flex-direction: column; }
+    .product-name {
+      font-weight: 600; font-size: .95rem; color: var(--deep); line-height: 1.3;
+    }
+    .product-unit { font-size: .78rem; color: var(--muted); margin-top: .15rem; }
+    .product-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 700; color: var(--leaf);
+      margin-top: .6rem;
+    }
+    .product-price .old-price {
+      font-size: .8rem; color: var(--muted); text-decoration: line-through;
+      font-family: 'DM Sans', sans-serif; font-weight: 400; margin-left: .4rem;
+    }
+    .add-btn {
+      margin-top: .8rem; width: 100%; padding: .55rem;
+      background: var(--deep); color: var(--white); border: none; border-radius: 10px;
+      font-family: 'DM Sans', sans-serif; font-size: .9rem; font-weight: 600;
+      cursor: pointer; transition: background .2s, transform .15s;
+      display: flex; align-items: center; justify-content: center; gap: .4rem;
+    }
+    .add-btn:hover { background: var(--leaf); transform: scale(1.02); }
+    .add-btn.added { background: var(--gold); color: var(--deep); }
+
+    /* ── CART SIDEBAR ── */
+    .overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,.45); z-index: 199;
+    }
+    .overlay.open { display: block; }
+    .cart-sidebar {
+      position: fixed; top: 0; right: -420px; width: 380px; max-width: 100vw;
+      height: 100%; background: var(--white); z-index: 200;
+      box-shadow: -8px 0 40px rgba(0,0,0,.15);
+      display: flex; flex-direction: column;
+      transition: right .3s cubic-bezier(.4,0,.2,1);
+    }
+    .cart-sidebar.open { right: 0; }
+    .cart-header {
+      padding: 1.4rem 1.5rem; border-bottom: 2px solid var(--mint);
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--deep);
+    }
+    .cart-header h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold); font-size: 1.4rem;
+    }
+    .close-cart {
+      background: none; border: none; color: #a5c8a5; font-size: 1.6rem;
+      cursor: pointer; line-height: 1; padding: .2rem;
+    }
+    .close-cart:hover { color: var(--white); }
+    .cart-items { flex: 1; overflow-y: auto; padding: 1rem 1.5rem; }
+    .cart-empty {
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; height: 100%; color: var(--muted);
+      gap: .8rem; font-size: 1rem;
+    }
+    .cart-empty .empty-icon { font-size: 3.5rem; }
+    .cart-item {
+      display: flex; gap: .9rem; padding: .9rem 0;
+      border-bottom: 1px solid #f0f0f0; align-items: center;
+    }
+    .cart-item-icon { font-size: 2.2rem; width: 48px; text-align: center; }
+    .cart-item-info { flex: 1; }
+    .cart-item-name { font-weight: 600; font-size: .9rem; color: var(--deep); }
+    .cart-item-unit { font-size: .75rem; color: var(--muted); }
+    .cart-item-price { font-weight: 700; color: var(--leaf); font-size: .95rem; margin-top: .2rem; }
+    .qty-control {
+      display: flex; align-items: center; gap: .4rem; margin-top: .35rem;
+    }
+    .qty-btn {
+      width: 26px; height: 26px; border-radius: 6px;
+      border: 1.5px solid #ddd; background: var(--white);
+      cursor: pointer; font-size: 1rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .15s; color: var(--deep);
+    }
+    .qty-btn:hover { background: var(--deep); color: var(--white); border-color: var(--deep); }
+    .qty-num { font-weight: 600; font-size: .9rem; min-width: 20px; text-align: center; }
+    .remove-btn {
+      background: none; border: none; color: #e0a0a0;
+      cursor: pointer; font-size: 1.1rem; padding: .2rem;
+      transition: color .15s;
+    }
+    .remove-btn:hover { color: var(--red); }
+
+    .cart-footer { padding: 1.2rem 1.5rem; border-top: 2px solid var(--mint); }
+    .cart-total-row {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: .6rem;
+    }
+    .cart-total-label { font-size: .9rem; color: var(--muted); }
+    .cart-total-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; color: var(--deep); font-weight: 700;
+    }
+    .checkout-btn {
+      width: 100%; padding: .85rem;
+      background: linear-gradient(135deg, var(--leaf), var(--deep));
+      color: var(--white); border: none; border-radius: 12px;
+      font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 700;
+      cursor: pointer; transition: opacity .2s, transform .15s;
+      letter-spacing: .03em;
+    }
+    .checkout-btn:hover { opacity: .9; transform: translateY(-1px); }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: var(--deep); color: var(--white);
+      padding: .7rem 1.5rem; border-radius: 50px;
+      font-size: .9rem; font-weight: 500; z-index: 300;
+      transition: transform .3s; border-left: 4px solid var(--gold);
+      white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--deep); color: #a5c8a5;
+      text-align: center; padding: 1.5rem 2rem;
+      font-size: .85rem;
+    }
+    footer span { color: var(--gold); font-weight: 600; }
+
+    @media (max-width: 600px) {
+      .header-top { padding: 0 1rem; }
+      .search-bar { max-width: 100%; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); gap: .8rem; padding: .8rem 1rem 2rem; }
+      .categories { padding: 1rem 1rem 0; }
+      .section-title { padding: 1.5rem 1rem .2rem; }
+      .cart-sidebar { width: 100vw; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-top">
+    <a href="#" class="logo">
+      <span class="logo-icon">🪔</span>
+      <div class="logo-text">
+        <span class="name">Sri Lakshmi Stores</span>
+        <span class="tagline">Fresh &amp; Pure Groceries</span>
+      </div>
+    </a>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search groceries…" oninput="filterProducts()"/>
+      <button>🔍</button>
+    </div>
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒 Cart
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- BANNER -->
+<div class="banner">
+  <h1>Fresh Groceries,<br><span>Delivered to Your Door</span></h1>
+  <p>Quality products at the best prices — trusted by families since years!</p>
+</div>
+
+<!-- CATEGORIES -->
+<div class="categories" id="categories">
+  <button class="cat-pill active" onclick="filterCategory('All', this)">All</button>
+  <button class="cat-pill" onclick="filterCategory('Vegetables', this)">🥦 Vegetables</button>
+  <button class="cat-pill" onclick="filterCategory('Fruits', this)">🍎 Fruits</button>
+  <button class="cat-pill" onclick="filterCategory('Dairy', this)">🥛 Dairy</button>
+  <button class="cat-pill" onclick="filterCategory('Grains', this)">🌾 Grains & Pulses</button>
+  <button class="cat-pill" onclick="filterCategory('Spices', this)">🌶️ Spices</button>
+  <button class="cat-pill" onclick="filterCategory('Snacks', this)">🍪 Snacks</button>
+  <button class="cat-pill" onclick="filterCategory('Oils', this)">🫙 Oils</button>
+</div>
+
+<!-- PRODUCTS -->
+<h2 class="section-title" id="sectionTitle">All Products</h2>
+<div class="products-grid" id="productsGrid"></div>
+
+<!-- CART SIDEBAR -->
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h2>🛒 Your Cart</h2>
+    <button class="close-cart" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <span class="empty-icon">🛍️</span>
+      <span>Your cart is empty</span>
+      <small>Add items to get started!</small>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total Amount</span>
+      <span class="cart-total-value" id="cartTotal">₹0.00</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">Place Order →</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Sri Lakshmi Stores</span> — All Rights Reserved &nbsp;|&nbsp; 📞 Call us: 98765 43210</p>
+</footer>
+
+<script>
+  const products = [
+    { id:1,  name:"Tomatoes",        unit:"1 kg",   price:35,  oldPrice:50,  icon:"🍅", category:"Vegetables", badge:"Offer" },
+    { id:2,  name:"Onions",          unit:"1 kg",   price:28,  oldPrice:null, icon:"🧅", category:"Vegetables", badge:"Fresh" },
+    { id:3,  name:"Potatoes",        unit:"1 kg",   price:22,  oldPrice:null, icon:"🥔", category:"Vegetables", badge:"Fresh" },
+    { id:4,  name:"Carrots",         unit:"500 g",  price:18,  oldPrice:25,  icon:"🥕", category:"Vegetables", badge:"Offer" },
+    { id:5,  name:"Green Chillies",  unit:"250 g",  price:12,  oldPrice:null, icon:"🌶️", category:"Vegetables", badge:null },
+    { id:6,  name:"Spinach",         unit:"1 bunch",price:15,  oldPrice:null, icon:"🥬", category:"Vegetables", badge:"Fresh" },
+    { id:7,  name:"Bananas",         unit:"1 dozen",price:40,  oldPrice:null, icon:"🍌", category:"Fruits",     badge:"Fresh" },
+    { id:8,  name:"Apples",          unit:"1 kg",   price:120, oldPrice:150, icon:"🍎", category:"Fruits",     badge:"Offer" },
+    { id:9,  name:"Grapes",          unit:"500 g",  price:65,  oldPrice:80,  icon:"🍇", category:"Fruits",     badge:"Offer" },
+    { id:10, name:"Oranges",         unit:"1 kg",   price:80,  oldPrice:null, icon:"🍊", category:"Fruits",     badge:"Fresh" },
+    { id:11, name:"Full Cream Milk", unit:"1 litre",price:58,  oldPrice:null, icon:"🥛", category:"Dairy",      badge:"Fresh" },
+    { id:12, name:"Curd",            unit:"500 ml", price:35,  oldPrice:null, icon:"🫙", category:"Dairy",      badge:"Fresh" },
+    { id:13, name:"Paneer",          unit:"200 g",  price:75,  oldPrice:90,  icon:"🧀", category:"Dairy",      badge:"Offer" },
+    { id:14, name:"Butter",          unit:"100 g",  price:55,  oldPrice:null, icon:"🧈", category:"Dairy",      badge:null },
+    { id:15, name:"Basmati Rice",    unit:"5 kg",   price:380, oldPrice:450, icon:"🍚", category:"Grains",     badge:"Offer" },
+    { id:16, name:"Toor Dal",        unit:"1 kg",   price:110, oldPrice:null, icon:"🌾", category:"Grains",     badge:null },
+    { id:17, name:"Wheat Flour",     unit:"5 kg",   price:210, oldPrice:240, icon:"🌾", category:"Grains",     badge:"Offer" },
+    { id:18, name:"Moong Dal",       unit:"500 g",  price:65,  oldPrice:null, icon:"🟡", category:"Grains",     badge:null },
+    { id:19, name:"Turmeric Powder", unit:"100 g",  price:22,  oldPrice:null, icon:"🟡", category:"Spices",     badge:null },
+    { id:20, name:"Red Chilli Powder",unit:"200 g", price:45,  oldPrice:55,  icon:"🌶️", category:"Spices",     badge:"Offer" },
+    { id:21, name:"Coriander Seeds", unit:"100 g",  price:18,  oldPrice:null, icon:"🌿", category:"Spices",     badge:null },
+    { id:22, name:"Cumin Seeds",     unit:"100 g",  price:25,  oldPrice:null, icon:"🌱", category:"Spices",     badge:null },
+    { id:23, name:"Sunflower Oil",   unit:"1 litre",price:135, oldPrice:160, icon:"🫙", category:"Oils",       badge:"Offer" },
+    { id:24, name:"Coconut Oil",     unit:"500 ml", price:95,  oldPrice:null, icon:"🥥", category:"Oils",       badge:null },
+    { id:25, name:"Biscuits",        unit:"200 g",  price:30,  oldPrice:null, icon:"🍪", category:"Snacks",     badge:null },
+    { id:26, name:"Murukku",         unit:"250 g",  price:40,  oldPrice:50,  icon:"🌀", category:"Snacks",     badge:"Offer" },
+  ];
+
+  let cart = {};
+  let activeCategory = "All";
+  let searchTerm = "";
+
+  function renderProducts() {
+    const grid = document.getElementById("productsGrid");
+    const filtered = products.filter(p => {
+      const catOk = activeCategory === "All" || p.category === activeCategory;
+      const searchOk = p.name.toLowerCase().includes(searchTerm.toLowerCase());
+      return catOk && searchOk;
+    });
+    if (filtered.length === 0) {
+      grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:2rem;">No products found.</p>`;
+      return;
+    }
+    grid.innerHTML = filtered.map((p, i) => {
+      const inCart = cart[p.id];
+      return `
+      <div class="product-card" style="animation-delay:${i * 0.04}s">
+        <div class="product-img">
+          ${p.badge ? `<span class="badge ${p.badge === 'Fresh' ? 'fresh' : ''}">${p.badge}</span>` : ''}
+          <span>${p.icon}</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">${p.name}</div>
+          <div class="product-unit">${p.unit}</div>
+          <div class="product-price">
+            ₹${p.price}
+            ${p.oldPrice ? `<span class="old-price">₹${p.oldPrice}</span>` : ''}
+          </div>
+          <button class="add-btn ${inCart ? 'added' : ''}" onclick="addToCart(${p.id})">
+            ${inCart ? '✓ Added' : '+ Add to Cart'}
+          </button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function filterCategory(cat, btn) {
+    activeCategory = cat;
+    document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('sectionTitle').textContent = cat === 'All' ? 'All Products' : cat;
+    renderProducts();
+  }
+
+  function filterProducts() {
+    searchTerm = document.getElementById('searchInput').value;
+    renderProducts();
+  }
+
+  function addToCart(id) {
+    const product = products.find(p => p.id === id);
+    if (!cart[id]) cart[id] = { ...product, qty: 0 };
+    cart[id].qty++;
+    showToast(`${product.icon} ${product.name} added!`);
+    updateCartUI();
+    renderProducts();
+  }
+
+  function removeFromCart(id) {
+    delete cart[id];
+    updateCartUI();
+    renderProducts();
+  }
+
+  function changeQty(id, delta) {
+    if (!cart[id]) return;
+    cart[id].qty += delta;
+    if (cart[id].qty <= 0) removeFromCart(id);
+    else { updateCartUI(); renderProducts(); }
+  }
+
+  function updateCartUI() {
+    const items = Object.values(cart);
+    const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+    const count = items.reduce((s, i) => s + i.qty, 0);
+
+    document.getElementById('cartCount').textContent = count;
+    document.getElementById('cartTotal').textContent = `₹${total.toFixed(2)}`;
+
+    const el = document.getElementById('cartItems');
+    if (items.length === 0) {
+      el.innerHTML = `<div class="cart-empty"><span class="empty-icon">🛍️</span><span>Your cart is empty</span><small>Add items to get started!</small></div>`;
+      return;
+    }
+    el.innerHTML = items.map(item => `
+      <div class="cart-item">
+        <span class="cart-item-icon">${item.icon}</span>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-unit">${item.unit}</div>
+          <div class="cart-item-price">₹${item.price} × ${item.qty} = ₹${(item.price * item.qty).toFixed(2)}</div>
+          <div class="qty-control">
+            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+            <span class="qty-num">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+          </div>
+        </div>
+        <button class="remove-btn" onclick="removeFromCart(${item.id})" title="Remove">🗑️</button>
+      </div>
+    `).join('');
+  }
+
+  function toggleCart() {
+    document.getElementById('cartSidebar').classList.toggle('open');
+    document.getElementById('overlay').classList.toggle('open');
+  }
+
+  function checkout() {
+    const items = Object.values(cart);
+    if (items.length === 0) { showToast("⚠️ Your cart is empty!"); return; }
+    const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+    alert(`🙏 Thank you for shopping at Sri Lakshmi Stores!\n\nOrder Summary:\n${items.map(i => `• ${i.name} x${i.qty} = ₹${(i.price*i.qty).toFixed(2)}`).join('\n')}\n\nTotal: ₹${total.toFixed(2)}\n\nYour order has been placed! We'll deliver soon.`);
+    cart = {};
+    updateCartUI();
+    renderProducts();
+    toggleCart();
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  // init
+  renderProducts();
+</script>
+</body>
+</html>
